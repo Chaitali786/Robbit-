@@ -28,16 +28,8 @@ export const EditPost = async ({
 
   if (!post) throw new Error("Post doesn't exists !!!");
 
-  let imageUrl = post.image;
-
-  if (typeof imageFile !== "undefined") {
-    if (!(imageFile instanceof File) && imageFile !== null) {
-      throw Error("Image is not in a valid format");
-    }
-    imageUrl = imageFile ? await uploadImages(imageFile) : null;
-  } else {
-    imageUrl = post.image;
-  }
+  const hasValidImage = imageFile instanceof File && imageFile.size > 0;
+  const imageUrl = hasValidImage ? await uploadImages(imageFile) : post.image;
 
   const { data: updatedPost } = await supabase
     .from("Post")
